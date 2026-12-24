@@ -1,20 +1,12 @@
-.venv/
-__pycache__/
-.ipynb_checkpoints/
-data/*
-!data/.gitkeep
-results/cache/
-*.pyc
-cat << 'EOF' > .gitignore
 # Environments
 .venv/
 __pycache__/
 *.pyc
 
-# Jupyter
+# Jupyter checkpoints only (notebooks/ themselves stay tracked)
 .ipynb_checkpoints/
 
-# Data & Models (keep raw/large files out of git)
+# Data & Models (keep heavy datasets and weights out of git)
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
@@ -25,4 +17,3 @@ models/*
 # OS / Editor
 .DS_Store
 .vscode/
-EOF
