@@ -1,0 +1,8 @@
+,mAP@50,IoU moyen,Macro-F1 diagnostic,Rappel mélanome
+original,20.2,67.8,11.6,14.3
+faible lumière,11.5,61.8,10.6,0.0
+flou,19.4,62.1,12.7,14.3
+bruit,14.6,61.2,11.3,0.0
+JPEG,15.7,63.3,20.7,14.3
+basse résolution,12.7,63.5,14.1,0.0
+occlusion,19.4,60.2,20.6,28.6
