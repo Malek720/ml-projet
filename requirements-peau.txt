@@ -1,0 +1,19 @@
+# Libraries for malek-et-amine_LAPTOP.ipynb and malek-et-amine_DESKTOP.ipynb
+# Install PyTorch FIRST (see README.md or SETUP_WINDOWS.md): it differs between the two PCs.
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn
+xgboost
+lightgbm
+catboost
+opencv-python
+scikit-image
+pyyaml
+ultralytics>=8.4.255
+lime
+shap
+gradio
+ipykernel
