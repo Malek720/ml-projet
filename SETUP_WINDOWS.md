@@ -1,6 +1,12 @@
 # Windows setup with the NVIDIA GPU
 
-For the desktop PC (i5-12400F, 32 GB RAM, RTX 3060) and the notebook `malek-et-amine_DESKTOP.ipynb`.
+For the desktop PC (i5-12400F, 32 GB RAM, RTX 3060) and the `_DESKTOP` notebooks, including the fusion.
+
+The GPU is only needed for the skin images (part B). If you only want the 15 models, do steps 2 to 4, run the command below, and go to step 7:
+
+```powershell
+pip install numpy pandas matplotlib seaborn scipy scikit-learn xgboost lightgbm catboost kagglehub ipykernel
+```
 
 Commands are for **PowerShell**. You need about 30 GB of free disk space.
 
@@ -50,13 +56,14 @@ C:\ml-projet\
 │   ├── HAM10000_segmentations_lesion_tschandl\     <- masks
 │   ├── HAM10000_metadata.csv
 │   └── dermatology.data
-├── models\runs_complet\                           <- trained models from Kaggle
-├── notebooks\malek-et-amine_DESKTOP.ipynb
+├── models\runs_complet\                           <- trained detectors, if you have them
+├── notebooks\                                     <- the _DESKTOP notebooks
 └── requirements-peau.txt
 ```
 
 - **Masks:** download `HAM10000_segmentations_lesion_tschandl.zip` from [Harvard Dataverse](https://doi.org/10.7910/DVN/DBW86T) and unzip it into `data\raw\`.
-- **Trained models:** see "Trained models from Kaggle" in `README.md`. Without them, the notebook trains all 4 detectors.
+- **Trained detectors:** see "Trained detectors" in `README.md`. Without them, part B trains all 4.
+- **Diabetes and kidney:** also copy `data\raw\diabete\` and `data\raw\rein\`. Missing files are downloaded.
 
 ## 4. Create the environment
 
@@ -99,27 +106,35 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available(), tor
 
 Expected: a version ending in `+cu130`, then `True`, then the name of your RTX 3060.
 
-## 7. Run the notebook
+## 7. Run the fusion notebook
 
 1. In VS Code, use **File > Open Folder** and choose `C:\ml-projet`.
-2. Open `notebooks\malek-et-amine_DESKTOP.ipynb`.
+2. Open `notebooks\Fusion_DESKTOP.ipynb`.
 3. Click **Select Kernel** at the top right and choose `.venv`.
-4. In section B0, set `MODE = "rapide"` and run everything once. This tests training on your GPU with a tiny sample.
-5. Set `MODE = "complet"`, restart the kernel and run everything.
+4. Run everything as it is (`PARTIE_B = False`). This trains the 15 models on the 9 datasets, in about 5 to 20 minutes.
+
+To save time, copy the three `cache_...` folders from the laptop's `data\processed\` first.
+
+## 8. Run the image part on the GPU
+
+In section A0.1:
+
+1. Set `PARTIE_B = True` and `MODE = "rapide"`, restart the kernel and run everything. This tests training on your GPU with a tiny sample.
+2. Set `MODE = "complet"`, restart the kernel and run everything.
 
 Check two messages:
 
 - **B0** shows the name of the RTX 3060, not `processeur`.
-- **B1.4** shows `Découpage : mêmes effectifs que sur Kaggle`.
+- **B1.4** shows `Découpage : mêmes effectifs que pour le premier entraînement`.
 
-### How long it takes (estimates)
-
-| Case | Time |
+| Case | Time (estimate) |
 |---|---|
-| `models\runs_complet\` copied from Kaggle | Under 1 hour |
-| No trained models: the 4 detectors are trained | 5 to 9 hours |
+| Detectors already in `models\runs_complet\` | Under 1 hour |
+| No detectors: all 4 are trained | 5 to 9 hours |
 
-For a long training, turn off sleep in **Settings > System > Power**, and pause Windows updates. If it stops, run it again: finished models are skipped, but the one in progress starts over.
+For a long training, turn off sleep in **Settings > System > Power**, and pause Windows updates. If it stops, run it again: finished detectors are skipped, but the one in progress starts over.
+
+**Back up `models\runs_complet\` when it is done.**
 
 ## Troubleshooting
 
@@ -131,6 +146,7 @@ For a long training, turn off sleep in **Settings > System > Power**, and pause 
 | `DLL load failed` or `WinError 126` | Install the [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) and restart |
 | `.venv` is not in the kernel list | Press `Ctrl+Shift+P`, run **Python: Select Interpreter**, and choose `.venv\Scripts\python.exe` |
 | `Dossier data/raw introuvable` | Open the `C:\ml-projet` folder itself in VS Code, and check that `data\raw` exists |
-| The notebook trains a model you copied from Kaggle | Its `fini.txt` is missing. Copy the whole model folder again |
+| The notebook trains a detector you already copied | Its `fini.txt` is missing. Copy the whole model folder again |
+| `Téléchargez ces jeux à la main` | A dataset could not be downloaded. Open the link in the message, download the CSV and put it in the folder it names |
 | `PAS DE MASQUES` | The masks are not in `data\raw\`, or the zip was not extracted |
 | B1.4 prints `ATTENTION` | Images, masks or the metadata file are missing or changed. Fix this before using the scores |

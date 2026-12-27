@@ -1,4 +1,4 @@
-# Libraries for malek-et-amine_LAPTOP.ipynb and malek-et-amine_DESKTOP.ipynb
+# Libraries for all the local notebooks (_LAPTOP and _DESKTOP), including the fusion
 # Install PyTorch FIRST (see README.md or SETUP_WINDOWS.md): it differs between the two PCs.
 numpy
 pandas
@@ -17,3 +17,4 @@ lime
 shap
 gradio
 ipykernel
+kagglehub

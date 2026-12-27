@@ -1,19 +1,42 @@
-# Environments
+# ---------- Datasets, caches and models: too big for Git ----------
+# The folders are kept (through their .gitkeep files), not their contents.
+data/raw/**
+data/processed/**
+models/**
+!data/raw/**/
+!data/processed/**/
+!models/**/
+!data/raw/**/.gitkeep
+!data/processed/**/.gitkeep
+!models/**/.gitkeep
+
+# ---------- Large files, wherever they are ----------
+*.pt
+*.pth
+*.onnx
+*.zip
+*.rar
+*.7z
+
+# ---------- Python and Jupyter ----------
 .venv/
+venv/
 __pycache__/
-*.pyc
-
-# Jupyter checkpoints only (notebooks/ themselves stay tracked)
+*.py[cod]
 .ipynb_checkpoints/
+catboost_info/
+runs/
+notebooks/data/
+notebooks/results/
 
-# Data & Models (keep heavy datasets and weights out of git)
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-models/*
-!models/.gitkeep
-
-# OS / Editor
-.DS_Store
+# ---------- Editors and systems ----------
 .vscode/
+.idea/
+.~lock.*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Secrets ----------
+.env
+kaggle.json
