@@ -44,7 +44,8 @@ The separate notebooks are still useful to present one disease in detail. They g
 
 ### Other files
 
-- `SETUP_WINDOWS.md` — Step-by-step installation on the Windows desktop with the NVIDIA GPU
+- [`SETUP_WINDOWS.md`](SETUP_WINDOWS.md) — Local setup, step by step: Windows desktop with the NVIDIA GPU, and Linux laptop
+- [`SETUP_KAGGLE.md`](SETUP_KAGGLE.md) — Running the fusion on Kaggle, step by step
 - `requirements-peau.txt` — Libraries for all these notebooks, except PyTorch
 
 ## Skin results (first full training)
@@ -110,7 +111,7 @@ The contents of `data/raw/`, `data/processed/` and `models/` are not in Git, bec
 Sources:
 
 - HAM10000 images and metadata: [Kaggle](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000)
-- HAM10000 masks: [Harvard Dataverse](https://doi.org/10.7910/DVN/DBW86T), file `HAM10000_segmentations_lesion_tschandl.zip`
+- HAM10000 masks: from Kaggle, as explained at the end of [`SETUP_KAGGLE.md`](SETUP_KAGGLE.md), or [Harvard Dataverse](https://doi.org/10.7910/DVN/DBW86T), file `HAM10000_segmentations_lesion_tschandl.zip`
 - Dermatology: [UCI](https://archive.ics.uci.edu/dataset/33/dermatology)
 
 **Without the masks**, the notebook guesses each bounding box from the colour of the lesion. Those boxes are approximate. The Kaggle models were trained with real masks, so evaluating them against guessed boxes gives wrong scores.
@@ -127,7 +128,7 @@ Git only contains the code, the documentation, the results in `reports/`, and th
 
 ## Setup
 
-**Windows desktop:** follow `SETUP_WINDOWS.md`.
+**Windows desktop:** follow [`SETUP_WINDOWS.md`](SETUP_WINDOWS.md). **Kaggle:** follow [`SETUP_KAGGLE.md`](SETUP_KAGGLE.md).
 
 **Fedora laptop**, from the project root:
 
@@ -185,11 +186,7 @@ In section B1.4, the notebook compares its test set with the one of the first fu
 
 ### On Kaggle
 
-1. Import `Fusion_KAGGLE.ipynb` and turn **Internet** on.
-2. **Add Input**: [Skin Cancer MNIST: HAM10000](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000). The other tables are downloaded if they are missing.
-3. For part B, also add the [masks](https://www.kaggle.com/datasets/surajghuwalewala/ham1000-segmentation-and-classification), choose **GPU T4 x2** and set `PARTIE_B = True`.
-4. Use **Save Version > Save & Run All**. Files from an interactive session can be lost when it closes.
-5. In the version's **Output** tab, download `reports.zip` and, after a training, `runs_complet.zip`.
+Use `Fusion_KAGGLE.ipynb` and follow [`SETUP_KAGGLE.md`](SETUP_KAGGLE.md). It explains which datasets to add, how to train without losing the results, and what to download at the end.
 
 ### Adding heart and liver
 
@@ -324,7 +321,7 @@ For `"complet"`, `"charger"` and `"kaggle"`, the folder is `runs_complet/`. **Ke
 
 ## Using two PCs
 
-**To the desktop:** copy the project without `.venv/`, `models/runs_rapide/` and `data/processed/yolo/`, then follow `SETUP_WINDOWS.md`.
+**To the desktop:** clone the repository, copy `data/raw/` from the laptop, then follow `SETUP_WINDOWS.md`.
 
 **Back to the laptop:** copy the `reports/` files with `complet` in their name. They hold the skin detection scores and figures for the report. The laptop's own files have `charger` or `kaggle` in their name, so nothing is overwritten.
 
